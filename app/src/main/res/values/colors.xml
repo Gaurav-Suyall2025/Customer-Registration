@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="app_background">#F4F7FA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_muted">#EEF6F4</color>
+    <color name="primary">#006C67</color>
+    <color name="primary_dark">#004E4A</color>
+    <color name="primary_soft">#DFF3F0</color>
+    <color name="success">#1E9E61</color>
+    <color name="button_disabled">#C9D8D5</color>
+    <color name="button_text_enabled">#FFFFFFFF</color>
+    <color name="text_primary">#17211F</color>
+    <color name="text_secondary">#5F6F6B</color>
+    <color name="text_disabled">#7E918C</color>
+    <color name="outline">#D8E3E0</color>
+    <color name="error">#B3261E</color>
+</resources>

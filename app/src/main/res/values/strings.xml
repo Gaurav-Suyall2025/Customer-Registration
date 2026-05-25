@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Customer Registration</string>
+
+    <string name="customer_form_title">Customer Registration</string>
+    <string name="customer_details">Customer Details</string>
+    <string name="customer_form_subtitle">Capture the customer information and submit it securely.</string>
+    <string name="form_section_title">Required information</string>
+
+    <string name="full_name">Full Name</string>
+    <string name="email_address">Email Address</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="city">City</string>
+    <string name="select_city">Select a city</string>
+
+    <string name="submit">Submit</string>
+    <string name="submitting">Submitting&#8230;</string>
+
+    <string name="success_title">Success</string>
+    <string name="customer_submitted_successfully">Customer submitted successfully</string>
+    <string name="success_message">The customer information has been saved successfully.</string>
+    <string name="submitted_details">Submitted Details</string>
+    <string name="done">Done</string>
+</resources>

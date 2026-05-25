@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/customerFormFragment">
+
+    <fragment
+        android:id="@+id/customerFormFragment"
+        android:name="com.gaurav.ejyle_assessment.ui.customer_registration.views.CustomerRegistrationFragment"
+        android:label="@string/customer_form_title">
+
+        <action
+            android:id="@+id/action_customerFormFragment_to_successFragment"
+            app:destination="@id/successFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/successFragment"
+        android:name="com.gaurav.ejyle_assessment.ui.success.SuccessFragment"
+        android:label="@string/success_title">
+
+        <argument
+            android:name="name"
+            app:argType="string" />
+
+        <argument
+            android:name="email"
+            app:argType="string" />
+
+        <argument
+            android:name="phone"
+            app:argType="string" />
+
+        <argument
+            android:name="city"
+            app:argType="string" />
+
+    </fragment>
+
+</navigation>
