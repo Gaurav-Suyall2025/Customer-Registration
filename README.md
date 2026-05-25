@@ -1,79 +1,62 @@
 # Customer Registration
 
-Two-screen Android app for collecting customer details, submitting them to a MockAPI endpoint, and showing the submitted details on a success screen.
+Android assessment project with a customer registration form and success screen.
+
+## Features
+
+- Customer form with full name, email, phone number, and city selection
+- Client-side validation before submission
+- Disabled submit button until all fields are valid
+- Retrofit POST request to MockAPI
+- Loading state during submission
+- Error feedback on API failure
+- Success screen with submitted customer details
 
 ## Tech Stack
 
 - Kotlin
-- XML UI with ViewBinding
-- MVVM architecture
+- XML with ViewBinding
+- MVVM
+- StateFlow
+- Kotlin Coroutines
+- Retrofit with Gson
 - Jetpack Navigation Component
-- Retrofit 2 with Gson converter
-- Kotlin Coroutines with `viewModelScope`
-- StateFlow for UI state
-- Manual dependency injection through an application-level container
-- Navigation Safe Args for typed screen arguments
+- Navigation Safe Args
+- Manual dependency injection
 
-## Setup
+## Mock API
 
-1. Open the project in Android Studio.
-2. Let Gradle sync finish.
-3. Run the `app` configuration on an emulator or Android device.
+```text
+https://6a13f2b16c7db8aac053925b.mockapi.io/api/v1/customers
+```
 
-To build from terminal:
+## Build Instructions
+
+Open the project in Android Studio, sync Gradle, and run the `app` configuration.
+
+Command line build:
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-On Windows:
+Windows:
 
-```bash
+```powershell
 gradlew.bat assembleDebug
 ```
 
-## Mock API
-
-Base URL:
+## Architecture
 
 ```text
-https://6a13f2b16c7db8aac053925b.mockapi.io/api/v1/
+Fragment -> ViewModel -> Repository -> Retrofit API
 ```
 
-Endpoint:
+The Fragment observes UI state and handles navigation. The ViewModel manages form state, validation, loading, and submission result. The Repository calls the Retrofit API service.
 
-```text
-POST /customers
-```
+## Validation
 
-Request body:
-
-```json
-{
-  "name": "Customer Name",
-  "email": "customer@example.com",
-  "phone": "9876543210",
-  "city": "Dubai"
-}
-```
-
-## Architecture Notes
-
-The app follows a simple MVVM flow:
-
-```text
-CustomerRegistrationFragment -> CustomerRegistrationViewModel -> CustomerRepository -> CustomerApiService
-```
-
-The Fragment only handles UI rendering, user input, and navigation. The ViewModel owns form values, validation state, loading state, and submit result state through `StateFlow`. The Repository keeps API access separate from UI logic. Retrofit handles the POST request to MockAPI.
-
-Manual dependency injection is used because the dependency graph is small. `CustomerRegistrationApp` creates the app container, and the ViewModel receives the repository from that container. Safe Args passes the submitted customer details to the success screen as typed arguments.
-
-## Validation Rules
-
-- Full name is required, must be at least 2 characters, and accepts letters/spaces only.
-- Email is required and must match a standard address format such as `user@example.com`.
-- Phone is required, digits only, and must be 7 to 15 digits.
-- City is required and must be selected from the predefined dropdown options.
-
-The submit button remains disabled until all fields are valid.
+- Full name: required, minimum 2 characters, letters and spaces only
+- Email: required, standard email format
+- Phone: required, digits only, 7 to 15 digits
+- City: required, selected from the dropdown options
